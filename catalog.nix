@@ -117,6 +117,10 @@
       from = "keyveil";
       path = "keyveil-sudo";
     };
+    keyveil-switch = {
+      from = "local";
+      path = "keyveil-switch";
+    };
     media-use = {
       from = "hyperframes";
       path = "media-use";

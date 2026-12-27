@@ -75,13 +75,16 @@
       config,
       lib,
       ...
-    }: {
+    }: let
+      keyveilEnabled = config.services.keyveil.enable or false;
+    in {
       imports = [agent-skills.homeManagerModules.default];
       programs.agent-skills = lib.mkMerge [
         catalog
         {
           enable = true;
-          skills.explicit.keyveil-sudo.enable = config.services.keyveil.enable or false;
+          skills.explicit.keyveil-sudo.enable = keyveilEnabled;
+          skills.explicit.keyveil-switch.enable = keyveilEnabled && config.services.keyveil.plugins.nh.enable;
         }
       ];
     };

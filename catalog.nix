@@ -2,6 +2,7 @@
   cloudflare-skills,
   cloudflare-security-audit-skill,
   hyperframes,
+  keyveil,
   kotek-dotfiles,
   mattpocock-skills,
   yomiyasu,
@@ -23,6 +24,11 @@
       path = hyperframes;
       subdir = "skills";
       idPrefix = "hyperframes";
+    };
+    keyveil = {
+      path = keyveil;
+      subdir = "skills";
+      idPrefix = "keyveil";
     };
     kotek = {
       path = kotek-dotfiles;
@@ -106,6 +112,10 @@
     hyperframes-registry = {
       from = "hyperframes";
       path = "hyperframes-registry";
+    };
+    keyveil-sudo = {
+      from = "keyveil";
+      path = "keyveil-sudo";
     };
     media-use = {
       from = "hyperframes";

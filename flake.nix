@@ -19,6 +19,10 @@
       url = "github:heygen-com/hyperframes/6feb4bec7aa046a8956efd8a718db55423e2e2ca";
       flake = false;
     };
+    keyveil = {
+      url = "github:T4ko0522/keyveil/1aadbf4233f66d845619f72f762be245becd3ff3";
+      flake = false;
+    };
     kotek-dotfiles = {
       url = "github:kotek-7/dotfiles/946e7a8d2fb6aa387f4bc91ab702c40585f092b4";
       flake = false;
@@ -43,6 +47,7 @@
     cloudflare-skills,
     cloudflare-security-audit-skill,
     hyperframes,
+    keyveil,
     kotek-dotfiles,
     mattpocock-skills,
     yomiyasu,
@@ -50,7 +55,7 @@
     ...
   }: let
     catalog = import ./catalog.nix {
-      inherit cloudflare-skills cloudflare-security-audit-skill hyperframes kotek-dotfiles mattpocock-skills yomiyasu yutakobayashidev-skills;
+      inherit cloudflare-skills cloudflare-security-audit-skill hyperframes keyveil kotek-dotfiles mattpocock-skills yomiyasu yutakobayashidev-skills;
     };
     agentLib = agent-skills.lib.agent-skills;
     selection = agentLib.selectSkills {
@@ -67,8 +72,18 @@
       };
   in {
     homeManagerModules.default = {
+      config,
+      lib,
+      ...
+    }: {
       imports = [agent-skills.homeManagerModules.default];
-      programs.agent-skills = catalog // {enable = true;};
+      programs.agent-skills = lib.mkMerge [
+        catalog
+        {
+          enable = true;
+          skills.explicit.keyveil-sudo.enable = config.services.keyveil.enable or false;
+        }
+      ];
     };
 
     packages = forAllSystems (system: {default = bundleFor system;});

@@ -116,6 +116,23 @@
         "type": "github"
       }
     },
+    "keyveil": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798141884,
+        "narHash": "sha256-CIhtRtD+A0Yg7hyfKjP0ckdr4Wyxadp4aGltld5hCDM=",
+        "owner": "T4ko0522",
+        "repo": "keyveil",
+        "rev": "1aadbf4233f66d845619f72f762be245becd3ff3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "T4ko0522",
+        "repo": "keyveil",
+        "rev": "1aadbf4233f66d845619f72f762be245becd3ff3",
+        "type": "github"
+      }
+    },
     "kotek-dotfiles": {
       "flake": false,
       "locked": {
@@ -172,6 +189,7 @@
         "cloudflare-security-audit-skill": "cloudflare-security-audit-skill",
         "cloudflare-skills": "cloudflare-skills",
         "hyperframes": "hyperframes",
+        "keyveil": "keyveil",
         "kotek-dotfiles": "kotek-dotfiles",
         "mattpocock-skills": "mattpocock-skills",
         "nixpkgs": "nixpkgs",

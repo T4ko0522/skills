@@ -84,7 +84,7 @@
         {
           enable = true;
           skills.explicit.keyveil-sudo.enable = keyveilEnabled;
-          skills.explicit.keyveil-switch.enable = keyveilEnabled && config.services.keyveil.plugins.nh.enable;
+          skills.explicit.keyveil-switch.enable = keyveilEnabled && (config.services.keyveil.settings.plugins.nh.enable or false);
         }
       ];
     };
